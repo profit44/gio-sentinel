@@ -4,7 +4,7 @@
 
 Built for the CoinGecko *Long Tail* hackathon, **Seeker Mobile Apps** track. Native Expo / React Native app scaffolded from the official Solana Mobile template `expo-kit-minimal` (`npx solana-mobile@latest create`). This is not a WebView or PWA.
 
-- **APK:** [GitHub release v1.0.0](https://github.com/profit44/gio-sentinel/releases/tag/v1.0-submission). The release-signed `gio-sentinel-v1.0.0.apk` includes arm64-v8a and x86_64.
+- **APK:** [GitHub release v1.0-submission](https://github.com/profit44/gio-sentinel/releases/tag/v1.0-submission). Recommended: release-signed gio-sentinel-v1.0.1.apk (arm64-v8a + x86_64; registers the background radar at launch). v1.0.0 is the build used for the full demo test.
 - **Demo video (2:54):** https://github.com/profit44/gio-sentinel/releases/download/v1.0-submission/SENTINEL_DEMO.mp4
 - **Proxy:** https://gio-sentinel-proxy.vercel.app/api/health
 - **Package:** `com.profit44.giosentinel` · minSdk 24 · mainnet

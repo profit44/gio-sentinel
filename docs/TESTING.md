@@ -51,7 +51,6 @@ Not tested (**BELUM TERVERIFIKASI**):
 - a physical Seeker, the Seed Vault Wallet, Solflare, Phantom or Jupiter wallets
 - the live path through the proxy with a real key (the Vercel env var isn't set)
 - unattended WorkManager timing under Doze on a real phone
-- the v1.0.1 APK's launch-time registration, until it is installed and checked (see release notes)
 
 ## 4. Proxy (deployed)
 - `GET https://gio-sentinel-proxy.vercel.app/api/health` → 200 `{"ok":true,"keyConfigured":false,…}` (8 Dec 2026, 17:30 WIB).
@@ -59,3 +58,11 @@ Not tested (**BELUM TERVERIFIKASI**):
 
 ## 5. Credits used while building
 Snapshot capture: about 9 CoinGecko Pro credits. Two probe calls before that. The emulator runs used the keyless public API.
+
+## v1.0.1 re-check (8 Dec 2026, ~19:20 WIB, emulator API 31 x86_64)
+- Release build succeeded. apksigner verifies with the same signer (SHA-256 6221...18a0). aapt shows versionName 1.0.1, versionCode 2. The key scan of the unpacked APK found NOT FOUND.
+- Fresh install: dumpsys jobscheduler had 0 jobs for com.profit44.giosentinel before launch. About 90 s after launching (without opening Settings), the WorkManager SystemJobService job was registered.
+- The radar loaded LIVE (CoinGecko public onchain API) in v1.0.1. A "System UI isn't responding" dialog appeared; it comes from the slow no-KVM emulator, not from the app.
+- sha256 of gio-sentinel-v1.0.1.apk: 2dbcd9252d992aafbfff82bdb17d04fd1bda5cf67e4d144c262ae9fd44e5ae23
+- The full flow (MWA, SIWS, notifications) was tested on v1.0.0. v1.0.1 changes only background registration plus the version.
+
