@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+mobile/android/
+mobile/ios/
+mobile/.expo/
+.vercel
+dist/
+*.zip
+*.log
+proxy/.next/
