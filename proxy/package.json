@@ -1,0 +1,20 @@
+{
+  "name": "gio-sentinel-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Key-holding CoinGecko proxy for the GIO Sentinel Android app (Vercel functions).",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0",
+    "vitest": "^3.2.0"
+  }
+}
