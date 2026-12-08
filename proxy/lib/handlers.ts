@@ -1,4 +1,4 @@
-import { allow, ATTRIBUTION, cg, ipFrom, isSolanaAddress, json, UpstreamError } from './cg'
+import { allow, ATTRIBUTION, cg, ipFrom, isSolanaAddress, json, UpstreamError } from './cg.js'
 
 /** GET /api/tokens?mints=a,b,c  →  { fetchedAt, attribution, data: raw /onchain/networks/solana/tokens/multi/... } */
 export async function tokensHandler(req: Request, fetchImpl?: typeof fetch): Promise<Response> {

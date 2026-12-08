@@ -1,5 +1,5 @@
 import { describe, expect, it, beforeEach } from 'vitest'
-import { tokensHandler, infoHandler, healthHandler } from '../lib/handlers'
+import { tokensHandler, infoHandler, healthHandler } from '../lib/handlers.js'
 
 const MINT = 'SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3'
 const FAKE_KEY = 'test-key-not-real-0000'
