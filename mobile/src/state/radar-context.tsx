@@ -6,6 +6,7 @@ import {
   type Holding, type RadarResult, type Settings, type WatchItem,
 } from '../core/radar'
 import { kv, MAINNET_RPC, radarPass, snapshot } from '../services/runtime'
+import { registerRadarTask } from '../services/background'
 
 interface Ctx {
   result: RadarResult | null
@@ -59,6 +60,8 @@ export function RadarProvider({ children }: PropsWithChildren) {
       const last = await loadLastRun(kv)
       if (last) setResult(last)
       await check('app-open')
+      // Register the periodic background radar on first launch (v1.0.0 only registered it when Settings was opened).
+      registerRadarTask().catch(() => undefined)
     })()
   }, [check])
 

@@ -2,7 +2,7 @@
   "expo": {
     "name": "GIO Sentinel",
     "slug": "gio-sentinel",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "giosentinel",
@@ -29,7 +29,8 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.VIBRATE"
       ],
-      "backgroundColor": "#0B0F14"
+      "backgroundColor": "#0B0F14",
+      "versionCode": 2
     },
     "web": {
       "output": "static",
