@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { Text, View } from 'react-native'
-import { SeekerConnectButton } from '@solana-mobile/seeker-connect-react-native'
 import { useSeekerWallet } from '@/components/seeker-wallet-provider'
 import { useRadar } from '../state/radar-context'
 import { Btn } from './components'
@@ -41,7 +40,8 @@ export function WalletCard() {
       {!account ? (
         <>
           <Text style={s.dim}>Connect through your wallet app (Mobile Wallet Adapter / Seeker Connect). Sentinel reads balances and never asks to sign a transaction.</Text>
-          <SeekerConnectButton enabled={!busy} onPress={() => run(async () => { const a = await connect(); return loadWallet(a.address) })} style={{ height: 52 }} testID="connect-wallet" />
+          {/* Plain RN button: the SDK's Compose SeekerConnectButton crashed under Fabric when measured inside a FlatList header (emulator test, 8 Dec). The connect call itself is still SeekerConnect.connect() over MWA. */}
+          <Btn testID="connect-wallet" title={busy ? 'Waiting for wallet…' : 'Connect wallet (MWA / Seeker Connect)'} disabled={busy} onPress={() => run(async () => { const a = await connect(); return loadWallet(a.address) })} />
         </>
       ) : (
         <>
