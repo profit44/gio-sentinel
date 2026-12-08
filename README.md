@@ -4,7 +4,8 @@
 
 Built for the CoinGecko *Long Tail* hackathon, **Seeker Mobile Apps** track. Native Expo / React Native app scaffolded from the official Solana Mobile template `expo-kit-minimal` (`npx solana-mobile@latest create`). This is not a WebView or PWA.
 
-- **APK:** [GitHub release v1.0.0](https://github.com/profit44/gio-sentinel/releases/tag/v1.0.0). The release-signed `gio-sentinel-v1.0.0.apk` includes arm64-v8a and x86_64.
+- **APK:** [GitHub release v1.0.0](https://github.com/profit44/gio-sentinel/releases/tag/v1.0-submission). The release-signed `gio-sentinel-v1.0.0.apk` includes arm64-v8a and x86_64.
+- **Demo video (2:54):** https://github.com/profit44/gio-sentinel/releases/download/v1.0-submission/SENTINEL_DEMO.mp4
 - **Proxy:** https://gio-sentinel-proxy.vercel.app/api/health
 - **Package:** `com.profit44.giosentinel` · minSdk 24 · mainnet
 
@@ -48,7 +49,7 @@ Emulator screenshots (Android 12, x86_64, fakewallet). All of them are in [docs/
 
 | Radar | Risk cards | Wallet connected |
 |---|---|---|
-| <img src="docs/screenshots/01-radar.png" width="240"> | <img src="docs/screenshots/03-token.png" width="240"> | <img src="docs/screenshots/05-wallet.png" width="240"> |
+| <img src="docs/screenshots/02-exit-window.png" width="240"> | <img src="docs/screenshots/03-token.png" width="240"> | <img src="docs/screenshots/05-wallet.png" width="240"> |
 
 ## Setup
 ```bash
