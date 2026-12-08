@@ -1,16 +1,9 @@
 import { DappIdentity } from '@solana-mobile/seeker-connect-react-native'
-import {
-  createSolanaDevnet,
-  createSolanaLocalnet,
-  createSolanaTestnet,
-  SolanaCluster,
-} from '@wallet-ui/react-native-kit'
+import { createSolanaMainnet, SolanaCluster } from '@wallet-ui/react-native-kit'
 
 export class AppConfig {
-  static identity: DappIdentity = { name: 'mobile', uri: 'https://mobile.example.com' }
-  static networks: SolanaCluster[] = [
-    createSolanaDevnet({ url: 'https://api.devnet.solana.com' }),
-    createSolanaLocalnet({ url: 'http://localhost:8899' }),
-    createSolanaTestnet({ url: 'https://api.testnet.solana.com' }),
-  ]
+  // Mobile Wallet Adapter requires an absolute https identity URI.
+  static identity: DappIdentity = { name: 'GIO Sentinel', uri: 'https://github.com/profit44/gio-sentinel', icon: 'favicon.ico' }
+  // Sentinel reads real mainnet balances; it never sends transactions.
+  static cluster: SolanaCluster = createSolanaMainnet({ url: 'https://api.mainnet-beta.solana.com' })
 }

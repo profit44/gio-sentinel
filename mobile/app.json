@@ -26,7 +26,8 @@
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.VIBRATE"
-      ]
+      ],
+      "backgroundColor": "#0B0F14"
     },
     "web": {
       "output": "static",
@@ -54,11 +55,16 @@
           }
         }
       ],
-      "expo-web-browser"
+      "expo-web-browser",
+      "expo-background-task",
+      "./plugins/with-release-signing.js"
     ],
     "experiments": {
       "reactCompiler": true,
       "typedRoutes": true
+    },
+    "extra": {
+      "proxyUrl": "https://gio-sentinel-proxy.vercel.app"
     }
   }
 }

@@ -5,18 +5,7 @@ import {
   SeekerSignInResult,
   StoredAuthorization,
 } from '@solana-mobile/seeker-connect-react-native'
-import {
-  Address,
-  appendTransactionMessageInstructions,
-  compileTransaction,
-  createTransactionMessage,
-  getBase58Decoder,
-  getTransactionEncoder,
-  Instruction,
-  pipe,
-  setTransactionMessageFeePayer,
-  setTransactionMessageLifetimeUsingBlockhash,
-} from '@solana/kit'
+import { Address } from '@solana/kit'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Client, createDefaultClient, SolanaCluster } from '@wallet-ui/react-native-kit'
 import { createContext, PropsWithChildren, useContext, useMemo } from 'react'
@@ -33,7 +22,6 @@ export interface SeekerWalletContextValue {
   connect: () => Promise<SeekerWalletAccount>
   disconnect: () => Promise<void>
   identity: DappIdentity
-  sendTransactions: (instructions: Instruction[]) => Promise<string>
   signIn: (payload?: SeekerSignInPayload) => Promise<SeekerSignInResult>
   signMessages: (message: Uint8Array) => Promise<Uint8Array>
 }
@@ -61,6 +49,7 @@ export function SeekerWalletProvider({
     },
   })
   const client = useMemo(() => createDefaultClient(cluster), [cluster])
+  // GIO Sentinel deliberately exposes no transaction-signing method: connect, sign-in (message) and disconnect only.
 
   const value = useMemo<SeekerWalletContextValue>(() => {
     const account = toAccount(authorization)
@@ -94,20 +83,6 @@ export function SeekerWalletProvider({
         await setAuthorization(null)
       },
       identity,
-      async sendTransactions(instructions) {
-        const { address } = connected()
-        const { value: latestBlockhash } = await client.rpc.getLatestBlockhash().send()
-        const transaction = pipe(
-          createTransactionMessage({ version: 0 }),
-          (message) => setTransactionMessageFeePayer(address, message),
-          (message) => setTransactionMessageLifetimeUsingBlockhash(latestBlockhash, message),
-          (message) => appendTransactionMessageInstructions(instructions, message),
-          compileTransaction,
-        )
-        const payload = new Uint8Array(getTransactionEncoder().encode(transaction))
-        const [signature] = await (await seeker()).signAndSendTransactions([payload])
-        return getBase58Decoder().decode(signature)
-      },
       async signIn(payload) {
         const client = await seeker()
         const result = await client.signIn(payload)

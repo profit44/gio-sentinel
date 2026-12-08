@@ -1,8 +1,7 @@
-import type { DataSource, ExitWindow, HolderSnap, Signal, TokenSnap } from './types'
+import type { DataSource, ExitWindow, HolderSnap, Level, Signal, TokenSnap } from './types'
 import { normalizeHolders, normalizeMulti } from './normalize'
 import { computeSignals, summarize } from './signals'
 import { exitWindow } from './exit-window'
-import type { Level } from './types'
 
 /** Minimal key-value storage (AsyncStorage-compatible) so the engine runs in tests, in the app and in the background task. */
 export interface KV {
