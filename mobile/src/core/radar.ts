@@ -46,9 +46,9 @@ export interface RadarResult {
 }
 export interface DataApi {
   /** Raw /onchain/networks/solana/tokens/multi/{mints}?include=top_pools&include_composition=true */
-  tokens(mints: string[]): Promise<{ fetchedAt: string; raw: any }>
+  tokens(mints: string[]): Promise<{ fetchedAt: string; raw: any; via?: string }>
   /** Raw /onchain/networks/solana/tokens/{mint}/info */
-  info(mint: string): Promise<{ fetchedAt: string; raw: any }>
+  info(mint: string): Promise<{ fetchedAt: string; raw: any; via?: string }>
 }
 export interface Snapshot {
   fetchedAt: string
@@ -123,7 +123,7 @@ export async function runCheck(opts: { kv: KV; api: DataApi | null; snapshot: Sn
     snaps = normalizeMulti(r.raw, r.fetchedAt, 'live')
     dataAsOf = r.fetchedAt
     await setJson(kv, K.lastTokens, r)
-    status = 'Live CoinGecko data via the Sentinel proxy.'
+    status = 'Live data: ' + (r.via ?? 'CoinGecko') + '.'
   } catch (e) {
     const cached = await getJson<{ fetchedAt: string; raw: any } | null>(kv, K.lastTokens, null)
     const cachedSnaps = cached ? normalizeMulti(cached.raw, cached.fetchedAt, 'cache') : []

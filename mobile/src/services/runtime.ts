@@ -3,7 +3,7 @@ import Constants from 'expo-constants'
 import * as Notifications from 'expo-notifications'
 import { Platform } from 'react-native'
 import snapshotJson from '../snapshot/snapshot.json'
-import { proxyApi } from '../core/api'
+import { chainApis, proxyApi, publicApi } from '../core/api'
 import { loadSettings, runCheck, type KV, type RadarResult, type Snapshot } from '../core/radar'
 import { LEVEL_LABEL } from '../core/signals'
 
@@ -24,7 +24,9 @@ export async function ensureChannel() {
 export async function radarPass(trigger: string): Promise<RadarResult> {
   const settings = await loadSettings(kv)
   const url = settings.proxyUrl || DEFAULT_PROXY
-  const result = await runCheck({ kv, api: url ? proxyApi(url) : null, snapshot, trigger })
+  // Proxy (Pro key, server side) first, then CoinGecko's keyless public onchain API; cache and bundled snapshot after that.
+  const api = chainApis(url ? [proxyApi(url), publicApi()] : [publicApi()])
+  const result = await runCheck({ kv, api, snapshot, trigger })
   if (settings.notify && result.notify.length) {
     await ensureChannel()
     const perm = await Notifications.getPermissionsAsync()

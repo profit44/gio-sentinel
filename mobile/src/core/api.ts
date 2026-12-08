@@ -15,7 +15,7 @@ export function proxyApi(baseUrl: string, fetchImpl: typeof fetch = fetch, timeo
       if (!res.ok) throw new Error(`proxy HTTP ${res.status}`)
       const body = (await res.json()) as { fetchedAt: string; data: any }
       if (!body?.fetchedAt || !body.data) throw new Error('proxy returned an unexpected body')
-      return { fetchedAt: body.fetchedAt, raw: body.data }
+      return { fetchedAt: body.fetchedAt, raw: body.data, via: 'Sentinel proxy (CoinGecko Pro API)' }
     } catch (e) {
       if ((e as Error).name === 'AbortError') throw new Error('proxy timeout')
       throw e
@@ -57,4 +57,50 @@ export async function fetchHoldings(owner: string, rpcUrl: string, fetchImpl: ty
     if (info?.mint && amt > 0) m.set(info.mint, (m.get(info.mint) ?? 0) + amt)
   }
   return [...m.entries()].map(([mint, amount]) => ({ mint, amount })).sort((x, y) => y.amount - x.amount)
+}
+
+/**
+ * Keyless fallback: CoinGecko's public onchain API (GeckoTerminal, api.geckoterminal.com/api/v2), same JSON:API shape as the
+ * Pro /onchain endpoints, rate-limited to about 30 calls/min per IP. Used only when the proxy is unreachable or not keyed.
+ */
+export const PUBLIC_ONCHAIN = 'https://api.geckoterminal.com/api/v2'
+export function publicApi(fetchImpl: typeof fetch = fetch, timeoutMs = 12_000): DataApi {
+  async function get(path: string) {
+    const ctl = new AbortController()
+    const t = setTimeout(() => ctl.abort(), timeoutMs)
+    try {
+      const res = await fetchImpl(PUBLIC_ONCHAIN + path, { signal: ctl.signal, headers: { accept: 'application/json' } })
+      if (!res.ok) throw new Error(`public API HTTP ${res.status}`)
+      return { fetchedAt: new Date().toISOString(), raw: await res.json(), via: 'CoinGecko public onchain API (keyless)' }
+    } catch (e) {
+      if ((e as Error).name === 'AbortError') throw new Error('public API timeout')
+      throw e
+    } finally {
+      clearTimeout(t)
+    }
+  }
+  return {
+    tokens: (mints) => {
+      const ok = [...mints.filter(isSolanaAddress)].sort().slice(0, 30)
+      if (!ok.length) return Promise.reject(new Error('no valid mints'))
+      return get(`/networks/solana/tokens/multi/${ok.join(',')}?include=top_pools&include_composition=true`)
+    },
+    info: (mint) => (isSolanaAddress(mint) ? get(`/networks/solana/tokens/${mint}/info`) : Promise.reject(new Error('invalid mint'))),
+  }
+}
+
+/** Try each source in order; the first that answers wins. Errors are joined so the UI can explain a full fallback. */
+export function chainApis(apis: DataApi[]): DataApi {
+  const run = async <T>(fn: (a: DataApi) => Promise<T>): Promise<T> => {
+    const errs: string[] = []
+    for (const a of apis) {
+      try {
+        return await fn(a)
+      } catch (e) {
+        errs.push((e as Error).message)
+      }
+    }
+    throw new Error(errs.join('; ') || 'no data source')
+  }
+  return { tokens: (m) => run((a) => a.tokens(m)), info: (m) => run((a) => a.info(m)) }
 }

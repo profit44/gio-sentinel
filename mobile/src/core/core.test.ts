@@ -4,7 +4,7 @@ import { normalizeMulti, normalizeHolders } from './normalize'
 import { exitWindow, maxSellableTokens, sellLossPct, cpOut, virtualTokenReserve } from './exit-window'
 import { computeSignals, summarize, T } from './signals'
 import { runCheck, saveWatchlist, saveHoldings, KV, DataApi, loadLastRun } from './radar'
-import { fetchHoldings, proxyApi } from './api'
+import { fetchHoldings, proxyApi, publicApi, chainApis } from './api'
 import type { TokenSnap } from './types'
 
 const snaps = normalizeMulti(snapshot.tokens, snapshot.fetchedAt, 'snapshot')
@@ -189,5 +189,24 @@ describe('read-only wallet holdings', () => {
   })
   it('rejects a malformed owner address', async () => {
     await expect(fetchHoldings('not-an-address', 'https://rpc.invalid')).rejects.toThrow()
+  })
+})
+
+describe('data source chain', () => {
+  it('falls through from a failing proxy to the public onchain API and reports which one answered', async () => {
+    const urls: string[] = []
+    const f = (async (u: string) => {
+      urls.push(u)
+      if (u.startsWith('https://proxy.invalid')) return new Response('down', { status: 503 })
+      return new Response(JSON.stringify(snapshot.tokens), { status: 200 })
+    }) as unknown as typeof fetch
+    const api = chainApis([proxyApi('https://proxy.invalid', f), publicApi(f)])
+    const r = await api.tokens([SKR])
+    expect(r.via).toMatch(/public onchain API/)
+    expect(urls[1]).toBe('https://api.geckoterminal.com/api/v2/networks/solana/tokens/multi/' + SKR + '?include=top_pools&include_composition=true')
+  })
+  it('joins errors when every source fails', async () => {
+    const f = (async () => new Response('x', { status: 500 })) as unknown as typeof fetch
+    await expect(chainApis([proxyApi('https://a.invalid', f), publicApi(f)]).tokens([SKR])).rejects.toThrow(/proxy HTTP 500; public API HTTP 500/)
   })
 })
