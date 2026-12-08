@@ -59,7 +59,15 @@
       ],
       "expo-web-browser",
       "expo-background-task",
-      "./plugins/with-release-signing.js"
+      "./plugins/with-release-signing.js",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "extraProguardRules": "# WorkManager (expo-background-task) creates its Room database reflectively\n-keep class androidx.work.impl.WorkDatabase_Impl { *; }\n-keep class * extends androidx.room.RoomDatabase { <init>(); }\n-keep class androidx.work.** { *; }\n"
+          }
+        }
+      ]
     ],
     "experiments": {
       "reactCompiler": true,
