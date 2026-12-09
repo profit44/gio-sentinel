@@ -35,7 +35,7 @@ Long-tail Solana tokens rarely go to zero in one candle. More often, liquidity d
 CoinGecko onchain data drives every card, alert and Exit Window. Details are in [docs/COINGECKO.md](docs/COINGECKO.md).
 - `/onchain/networks/solana/tokens/multi/{≤30 mints}?include=top_pools&include_composition=true` returns price, FDV, volume, the top pool's **token/quote balances**, per-side liquidity, m5–h24 price change and volume, buyers/sellers, pool age and DEX. One call covers the whole radar.
 - `/onchain/networks/solana/tokens/{mint}/info` returns the holder count and top-10 share, refreshed every 6 h at most.
-- Calls go **only through the proxy** in `proxy/` (Vercel functions holding `COINGECKO_API_KEY`), with CDN caching of 60 s / 1 h and rate limits. **No key ships in the APK**: the release APK was scanned (see [docs/TESTING.md](docs/TESTING.md)).
+- Live calls go **first through the proxy** in `proxy/` (Vercel functions holding `COINGECKO_API_KEY`), with CDN caching of 60 s / 1 h and rate limits. **No key ships in the APK**: the release APK was scanned (see [docs/TESTING.md](docs/TESTING.md)).
 - If the proxy is unavailable, the app falls back to CoinGecko's keyless public onchain API (GeckoTerminal), then to the phone cache, then to the bundled snapshot. The app shows which source answered.
 - Attribution ("Market and onchain data provided by CoinGecko") appears on every screen and in every notification.
 
