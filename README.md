@@ -6,8 +6,16 @@ Built for the CoinGecko *Long Tail* hackathon, **Seeker Mobile Apps** track. Nat
 
 - **APK:** [GitHub release v1.0-submission](https://github.com/profit44/gio-sentinel/releases/tag/v1.0-submission). Recommended: release-signed gio-sentinel-v1.0.1.apk (arm64-v8a + x86_64; registers the background radar at launch). v1.0.0 is the build used for the full demo test.
 - **Demo video (2:54):** https://github.com/profit44/gio-sentinel/releases/download/v1.0-submission/SENTINEL_DEMO.mp4
-- **Proxy:** https://gio-sentinel-proxy.vercel.app/api/health
+- **Live proxy:** https://gio-sentinel-proxy.vercel.app (health: https://gio-sentinel-proxy.vercel.app/api/health)
 - **Package:** `com.profit44.giosentinel` · minSdk 24 · mainnet
+
+## How to test in 60 seconds
+1. On an Android phone (Android 7.0+, arm64) or emulator (x86_64), open the [release v1.0-submission](https://github.com/profit44/gio-sentinel/releases/tag/v1.0-submission) and download **gio-sentinel-v1.0.1.apk** ([direct link](https://github.com/profit44/gio-sentinel/releases/download/v1.0-submission/gio-sentinel-v1.0.1.apk)). Install it, allowing "install unknown apps" when Android asks.
+2. Open **GIO Sentinel**. If you want alerts and Android did not ask for notification permission, open Settings (gear icon) and tap **Allow notifications**. The radar fills with SKR and real long-tail tokens (JUP, BONK, WIF, CLAUDIA, SANTAHAT, Blip), and a source badge shows **LIVE**.
+3. Tap a token card to see its risk cards and the **Exit Window** (how much can be sold in one swap under a 3% loss) plus the exit ladder for 1 / 3 / 5 / 10%.
+4. Wallet (optional, needs a Solana wallet app): tap **Connect wallet (MWA / Seeker Connect)**, approve in the wallet. Sentinel reads the mainnet balances of that address. Tap **Verify ownership (sign message)** and approve the message in the wallet. No transaction is created.
+5. Tap **+ Add token** to watch any SPL mint. Open **Settings** (gear icon) for the background check log and **Send a test alert**.
+6. Demo video (2:54, real emulator footage): [SENTINEL_DEMO.mp4](https://github.com/profit44/gio-sentinel/releases/download/v1.0-submission/SENTINEL_DEMO.mp4)
 
 ## The problem
 Long-tail Solana tokens rarely go to zero in one candle. More often, liquidity drains out of the pool while the price chart still looks fine. By the time a holder notices, selling even a quarter of the position costs 20-50% in price impact. Price alerts don't catch this. The pool's depth relative to *your* position does.
@@ -23,7 +31,7 @@ Long-tail Solana tokens rarely go to zero in one candle. More often, liquidity d
 | **Offline cache** | Last live response and 24 h history are stored on the phone. If the network is down you see the cached data with its timestamp. If there is no cache yet, a bundled **real** CoinGecko snapshot is shown, labelled SNAPSHOT with its capture time. |
 | **Seeker** | SKR is on the default radar. The MWA identity uses https, as the Seeker wallet requires. |
 
-## How Coingecko API is used
+## How CoinGecko API is used
 CoinGecko onchain data drives every card, alert and Exit Window. Details are in [docs/COINGECKO.md](docs/COINGECKO.md).
 - `/onchain/networks/solana/tokens/multi/{≤30 mints}?include=top_pools&include_composition=true` returns price, FDV, volume, the top pool's **token/quote balances**, per-side liquidity, m5–h24 price change and volume, buyers/sellers, pool age and DEX. One call covers the whole radar.
 - `/onchain/networks/solana/tokens/{mint}/info` returns the holder count and top-10 share, refreshed every 6 h at most.
